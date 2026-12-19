@@ -51,7 +51,7 @@ export default function Onboarding() {
   // Load: edit mode pre-fills from the saved profile (or an unfinished edit draft); otherwise resume the onboarding draft.
   useEffect(() => {
     if (!hydrated || loaded) return;
-    const isEdit = new URLSearchParams(location.search).get("edit") === "1" && !!existing;
+    const isEdit = (new URLSearchParams(location.search).get("edit") === "1" || /-edit-1$/.test(location.hash)) && !!existing;
     setEdit(isEdit);
     try {
       const d = JSON.parse(localStorage.getItem(isEdit ? EDIT_DRAFT : DRAFT) ?? "null");
@@ -82,7 +82,7 @@ export default function Onboarding() {
     return { ...p, primaryGoal: primary, injuryFlags: flags, weightDirection: p.age < 18 && dir === "lose" ? "maintain" : dir };
   }, [p]);
 
-  const onPhoto = (f?: File) => { if (!f) return; const r = new FileReader(); r.onload = () => u("photoDataUrl", r.result as string); r.readAsDataURL(f); };
+  const onPhoto = (f?: File) => { if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); const sc = Math.min(1, 900 / img.height); c.width = img.width * sc; c.height = img.height * sc; c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height); u("photoDataUrl", c.toDataURL("image/jpeg", 0.75)); }; img.src = r.result as string; }; r.readAsDataURL(f); };
   const saveEdits = () => {
     const e = validate(); setErrors(e); if (e.length) return;
     const fp = { ...finalProfile, createdAt: existing!.createdAt };

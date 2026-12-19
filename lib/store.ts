@@ -34,7 +34,7 @@ export const useApp = create<State>()(persist((set) => ({
     measures: Object.keys(p.measurements).length ? [{ date: new Date().toISOString().slice(0, 10), values: p.measurements }] : [],
   }),
   reset: () => set({ ...initial }),
-}), { name: "apex-fitness-v1", storage: createJSONStorage(() => localStorage), version: 1 }));
+}), { name: "apex-fitness-v1", storage: createJSONStorage(() => ((globalThis as { __apexStorage?: Storage }).__apexStorage ?? localStorage)), version: 1 }));
 
 export const useTargets = () => {
   const p = useApp((s) => s.profile); const adj = useApp((s) => s.kcalAdjust);

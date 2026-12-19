@@ -1,4 +1,5 @@
 "use client";
+import { askConfirm } from "@/components/Dialog";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -35,9 +36,9 @@ export default function Workouts() {
         {prog.days.map((d, i) => <button key={d.id} onClick={() => setSel(i)} className={`w-full text-left card p-4 cursor-pointer ${sel === i ? "border-lime" : ""}`}><div className="text-xs text-mute">{DAYS[prog.schedule[i]]}</div><div className="font-bold">{d.name}</div><div className="text-xs text-mute">{d.exercises.length} exercises · ~{d.estMinutes} min</div></button>)}
         <Card className="p-4 space-y-3">
           <div className="text-sm font-semibold">Change split</div>
-          <select value={prog.split} onChange={(e) => { if (confirm("Rebuild your programme with this split? Your current edits will be replaced.")) s.set({ program: buildProgram({ ...p, split: e.target.value as Split }), profile: { ...p, split: e.target.value as Split } }); }}>
+          <select value={prog.split} onChange={async (e) => { const v = e.target.value; if (await askConfirm("Rebuild your programme with this split? Your current edits will be replaced.")) s.set({ program: buildProgram({ ...p, split: v as Split }), profile: { ...p, split: v as Split } }); }}>
             {(["full_body", "upper_lower", "ppl", "bro", "strength", "hypertrophy"] as const).map((x) => <option key={x} value={x}>{x.replace("_", "/")}</option>)}</select>
-          <Button variant="soft" size="sm" className="w-full" onClick={() => { if (confirm("Regenerate the programme from your profile?")) s.set({ program: buildProgram(p) }); }}><Wand2 size={14} />Regenerate</Button>
+          <Button variant="soft" size="sm" className="w-full" onClick={async () => { if (await askConfirm("Regenerate the programme from your profile?")) s.set({ program: buildProgram(p) }); }}><Wand2 size={14} />Regenerate</Button>
         </Card>
         <Card className="p-4"><div className="text-sm font-semibold mb-2">Weekly sets per muscle</div>{Object.entries(vol).filter(([m]) => m !== "cardio").sort((a, b) => b[1] - a[1]).map(([m, v]) => <div key={m} className="flex justify-between text-xs py-0.5"><span className="text-mute">{MUSCLE_LABEL[m as keyof typeof MUSCLE_LABEL]}</span><span className={v > 22 ? "text-warn" : v >= 8 ? "text-lime" : ""}>{Math.round(v)}</span></div>)}<div className="text-[10px] text-mute mt-2">Secondary muscles count as ½ set. Most people grow well with 10–20 sets.</div></Card>
       </div>

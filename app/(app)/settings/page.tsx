@@ -1,4 +1,5 @@
 "use client";
+import { notice } from "@/components/Dialog";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/lib/store";
@@ -16,9 +17,11 @@ export default function Settings() {
   const s = useApp(); const p = s.profile!; const router = useRouter();
   const [gq, setGq] = useState(""); const [confirmText, setConfirmText] = useState(""); const [showReset, setShowReset] = useState(false);
   const setP = (patch: Partial<Profile>, rebuild = false) => { const np = { ...p, ...patch }; s.set({ profile: np, ...(rebuild ? { program: buildProgram(np) } : {}) }); };
-  const exportData = () => { const { set: _a, completeOnboarding: _b, reset: _c, ...data } = useApp.getState(); const b = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `apex-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); };
-  const importData = (f?: File) => { if (!f) return; f.text().then((txt) => { try { const d = JSON.parse(txt); if (!d.profile) throw 0; s.set(d); alert("Backup restored."); } catch { alert("That file isn't a valid Apex backup."); } }); };
-  const notify = async () => { if (!("Notification" in window)) return alert("Notifications aren't supported in this browser."); const r = await Notification.requestPermission(); s.set({ reminders: r === "granted" }); if (r === "granted") new Notification("Apex reminders on", { body: "We'll remind you on training days when the app is open." }); };
+  const exportData = async () => { const { set: _a, completeOnboarding: _b, reset: _c, ...data } = useApp.getState();
+    if ((globalThis as { __apexStorage?: unknown }).__apexStorage) { try { await navigator.clipboard.writeText(JSON.stringify(data)); notice("Backup copied. Paste it into a note or file to keep it safe."); } catch { notice("Couldn't copy the backup here."); } return; }
+    const b = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `apex-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); };
+  const importData = (f?: File) => { if (!f) return; f.text().then((txt) => { try { const d = JSON.parse(txt); if (!d.profile) throw 0; s.set(d); notice("Backup restored."); } catch { notice("That file isn't a valid Apex backup."); } }); };
+  const notify = async () => { if (!("Notification" in window) || (globalThis as { __apexStorage?: unknown }).__apexStorage) return notice("Notifications aren't supported in this browser."); const r = await Notification.requestPermission(); s.set({ reminders: r === "granted" }); if (r === "granted") new Notification("Apex reminders on", { body: "We'll remind you on training days when the app is open." }); };
   return <>
     <PageTitle title="Profile & Settings" />
     <div className="grid lg:grid-cols-2 gap-4">

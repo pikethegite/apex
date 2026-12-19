@@ -1,4 +1,5 @@
 "use client";
+import { askConfirm } from "@/components/Dialog";
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -50,7 +51,7 @@ function Live() {
     s.set({ sessions: [...s.sessions, done], active: null, activePlan: null });
     setSummary({ lines, session: done });
   };
-  const discard = () => { if (confirm("Discard this workout? Nothing will be saved.")) { s.set({ active: null, activePlan: null }); router.push("/workouts"); } };
+  const discard = async () => { if (await askConfirm("Discard this workout? Nothing will be saved.")) { s.set({ active: null, activePlan: null }); router.push("/workouts"); } };
 
   if (summary) return <div className="max-w-xl mx-auto space-y-4">
     <Card className="text-center"><Trophy className="mx-auto text-lime" size={40} /><h1 className="text-3xl font-black mt-2">Workout saved</h1>
