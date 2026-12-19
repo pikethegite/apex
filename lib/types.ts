@@ -4,11 +4,11 @@ export type Goal =
   | "build_muscle" | "lose_fat" | "gain_weight" | "strength"
   | "endurance" | "general_fitness" | "athletic" | "recomp";
 export type Split = "ppl" | "upper_lower" | "full_body" | "bro" | "strength" | "hypertrophy" | "auto";
-export type EquipPref = "machines" | "free_weights" | "both" | "bodyweight" | "everything";
+export type EquipPref = "machines" | "pure_machines" | "free_weights" | "both" | "bodyweight" | "everything";
 export type Equipment =
   | "dumbbells" | "barbell" | "smith" | "cable" | "chest_press" | "pec_deck" | "leg_press"
   | "hack_squat" | "leg_extension" | "leg_curl" | "lat_pulldown" | "seated_row"
-  | "assisted_pullup" | "shoulder_press_machine" | "squat_rack" | "bench" | "adjustable_bench"
+  | "assisted_pullup" | "shoulder_press_machine" | "incline_press_machine" | "lateral_raise_machine" | "bicep_curl_machine" | "tricep_machine" | "squat_rack" | "bench" | "adjustable_bench"
   | "kettlebells" | "bands" | "treadmill" | "stairmaster" | "bike" | "rower" | "pullup_bar" | "bodyweight";
 
 export type Muscle =

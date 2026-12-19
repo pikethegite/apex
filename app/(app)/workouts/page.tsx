@@ -15,7 +15,7 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export default function Workouts() {
   const s = useApp(); const p = s.profile!; const prog = s.program!; const router = useRouter();
   const [sel, setSel] = useState(0); const [detail, setDetail] = useState<{ id: string; replace?: string } | null>(null);
-  const [focus, setFocus] = useState("chest"); const [mins, setMins] = useState(p.sessionMinutes); const [machines, setMachines] = useState(false);
+  const [focus, setFocus] = useState("chest"); const [mins, setMins] = useState(p.sessionMinutes); const [machines, setMachines] = useState(false); const [pure, setPure] = useState(false);
   const [quick, setQuick] = useState<Workout | null>(null); const [adding, setAdding] = useState(false); const [q, setQ] = useState("");
   const [tab, setTab] = useState<"plan" | "generate" | "saved" | "history">("plan");
   const level = classifyLevel(p);
@@ -70,7 +70,8 @@ export default function Workouts() {
         <div className="flex flex-wrap gap-2">{FOCUS_KEYS.map((k) => <Chip key={k} active={focus === k} onClick={() => setFocus(k)}>{FOCI[k].label}</Chip>)}</div>
         <div><div className="text-sm font-semibold mb-1">Time available: {mins} min</div><input type="range" min={20} max={120} step={5} value={mins} onChange={(e) => setMins(+e.target.value)} className="!p-0 !bg-transparent !border-0" /></div>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={machines} onChange={(e) => setMachines(e.target.checked)} />Machines only</label>
-        <Button className="w-full" onClick={() => setQuick(generateWorkout({ focus, minutes: mins, profile: p, machinesOnly: machines }))}><Wand2 size={16} />Generate</Button>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={pure} onChange={(e) => setPure(e.target.checked)} />Pure machines only (no cables or Smith)</label>
+        <Button className="w-full" onClick={() => setQuick(generateWorkout({ focus, minutes: mins, profile: p, machinesOnly: machines, pureMachines: pure }))}><Wand2 size={16} />Generate</Button>
       </Card>
       {quick ? <Card><div className="flex justify-between flex-wrap gap-2"><div><div className="text-2xl font-black">{quick.name}</div><div className="text-sm text-mute">~{quick.estMinutes} min</div></div>
         <div className="flex gap-2"><Button variant="soft" size="sm" onClick={() => s.set({ customWorkouts: [...s.customWorkouts, quick] })}><Save size={14} />Save</Button><Button onClick={() => { s.set({ activePlan: quick }); router.push("/live?custom=1"); }}><Play size={16} />Start</Button></div></div>

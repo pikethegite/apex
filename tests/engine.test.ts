@@ -74,3 +74,15 @@ test("pantry meals respect allergies", () => {
   assert.ok(out.recipes.every((r) => r.ingredients.every((i) => !/egg/i.test(i.name))));
 });
 
+test("pure machines excludes cables, Smith and free weights", () => {
+  const p = { ...base, equipPref: "pure_machines" as const, equipment: [...base.equipment, "smith" as const, "barbell" as const] };
+  const eq = availableEquip(p);
+  for (const bad of ["cable", "smith", "dumbbells", "barbell", "bench"]) assert.ok(!eq.has(bad as never), bad);
+  for (const f of ["push", "pull", "legs", "chest", "back"]) {
+    const w = generateWorkout({ focus: f, minutes: 60, profile: p });
+    assert.ok(w.exercises.length > 0, f);
+    for (const e of w.exercises) assert.ok(EX_BY_ID[e.exerciseId].equipment.every((q) => !["cable", "smith", "dumbbells", "barbell"].includes(q)), e.exerciseId);
+  }
+  const w2 = generateWorkout({ focus: "push", minutes: 60, profile: base, pureMachines: true });
+  assert.ok(w2.exercises.every((e) => !EX_BY_ID[e.exerciseId].equipment.includes("cable")));
+});

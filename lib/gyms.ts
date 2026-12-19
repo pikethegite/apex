@@ -3,7 +3,7 @@ import { ALL_EQUIPMENT } from "./exercises";
 
 const FULL = ALL_EQUIPMENT.filter((e) => e !== "bodyweight");
 const BASIC: Equipment[] = ["dumbbells", "barbell", "squat_rack", "bench", "adjustable_bench", "cable", "lat_pulldown", "seated_row", "leg_press", "leg_extension", "leg_curl", "treadmill", "bike", "pullup_bar"];
-const BUDGET: Equipment[] = ["dumbbells", "smith", "cable", "chest_press", "pec_deck", "leg_press", "leg_extension", "leg_curl", "lat_pulldown", "seated_row", "assisted_pullup", "shoulder_press_machine", "adjustable_bench", "treadmill", "stairmaster", "bike", "rower"];
+const BUDGET: Equipment[] = ["dumbbells", "smith", "cable", "chest_press", "pec_deck", "leg_press", "leg_extension", "leg_curl", "lat_pulldown", "seated_row", "assisted_pullup", "shoulder_press_machine", "lateral_raise_machine", "bicep_curl_machine", "tricep_machine", "adjustable_bench", "treadmill", "stairmaster", "bike", "rower"];
 const HOME: Equipment[] = ["dumbbells", "adjustable_bench", "bands", "pullup_bar"];
 
 /**

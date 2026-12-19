@@ -45,7 +45,7 @@ const D: Def[] = [
     "Hinge to ~45°, bar hanging at knees.|Row to lower ribs.|Lower under control, keeping your back neutral.", "Neutral spine|Brace hard", "Standing up as you row|Rounding the back"],
   ["db_row", "One-Arm Dumbbell Row", ["lats", "upper_back"], ["biceps", "rear_delts"], ["dumbbells", "bench"], "compound", "h_pull", "beginner", [], [8, 12],
     "Support one hand and knee on a bench.|Row dumbbell toward your hip.|Lower to a full stretch.", "Pull to hip for lats|Keep torso still", "Rotating the torso|Shrugging"],
-  ["seated_row", "Seated Cable Row", ["upper_back", "lats"], ["biceps", "rear_delts"], ["seated_row"], "compound", "h_pull", "beginner", [], [8, 12],
+  ["seated_row", "Seated Row (machine)", ["upper_back", "lats"], ["biceps", "rear_delts"], ["seated_row"], "compound", "h_pull", "beginner", [], [8, 12],
     "Sit tall, feet on platform, slight knee bend.|Row handle to lower ribs, squeezing shoulder blades.|Extend arms fully, letting shoulders protract.", "Chest up|Pause at contraction", "Rocking the torso excessively"],
   ["cable_row", "Cable Row (Low Pulley)", ["upper_back", "lats"], ["biceps"], ["cable"], "compound", "h_pull", "beginner", [], [8, 12],
     "Attach handle to low pulley, sit or stand braced.|Row to torso.|Return to stretch.", "Lead with elbows", "Using momentum"],
@@ -66,6 +66,14 @@ const D: Def[] = [
     "Bar on front delts, grip just outside shoulders.|Press overhead, moving head back then through.|Lockout with bar over mid-foot.", "Brace abs and glutes", "Excessive back lean"],
   ["db_ohp", "Seated Dumbbell Shoulder Press", ["front_delts"], ["side_delts", "triceps"], ["dumbbells", "adjustable_bench"], "compound", "v_press", "beginner", ["shoulder"], [6, 12],
     "Bench upright, dumbbells at shoulder height.|Press overhead.|Lower to ear level or slightly below.", "Slight forward elbow angle", "Arching off the bench"],
+  ["machine_incline", "Incline Chest Press Machine", ["chest_upper"], ["front_delts", "triceps"], ["incline_press_machine"], "compound", "incline_press", "beginner", ["shoulder"], [8, 12],
+    "Set the seat so handles line up with your upper chest.|Press up and forward.|Lower slowly to a stretch.", "Back flat on the pad|Shoulders down", "Seat too high (turns into shoulder press)|Slamming the stack"],
+  ["machine_lateral", "Lateral Raise Machine", ["side_delts"], [], ["lateral_raise_machine"], "isolation", "lat_raise", "beginner", ["shoulder"], [10, 20],
+    "Align shoulders with the machine pivot.|Raise arms out to shoulder height.|Lower slowly.", "Lead with the elbows|Stay seated tall", "Shrugging|Swinging the weight"],
+  ["machine_curl", "Biceps Curl Machine", ["biceps"], ["forearms"], ["bicep_curl_machine"], "isolation", "curl", "beginner", ["elbow"], [8, 15],
+    "Set seat so armpits rest at the top of the pad.|Curl up fully.|Lower all the way under control.", "Full stretch at the bottom|Upper arm stays on the pad", "Lifting elbows off the pad|Half reps"],
+  ["machine_tricep", "Triceps Extension / Dip Machine", ["triceps"], [], ["tricep_machine"], "isolation", "tri_ext", "beginner", ["elbow"], [10, 15],
+    "Adjust seat so elbows line up with the pivot (or handles at your sides for dip machine).|Extend arms fully.|Return slowly.", "Elbows stay fixed|Squeeze at lockout", "Using shoulders to push|Bouncing the stack"],
   ["machine_shoulder", "Shoulder Press Machine", ["front_delts"], ["side_delts", "triceps"], ["shoulder_press_machine"], "compound", "v_press", "beginner", ["shoulder"], [8, 12],
     "Adjust seat so handles are at shoulder height.|Press up.|Lower slowly.", "Back on pad", "Seat too low"],
   ["lateral_raise", "Dumbbell Lateral Raise", ["side_delts"], ["traps"], ["dumbbells"], "isolation", "lat_raise", "beginner", ["shoulder"], [10, 20],
@@ -196,11 +204,12 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   dumbbells: "Dumbbells", barbell: "Barbells", smith: "Smith machine", cable: "Cable machine",
   chest_press: "Chest press", pec_deck: "Pec deck", leg_press: "Leg press", hack_squat: "Hack squat",
   leg_extension: "Leg extension", leg_curl: "Leg curl", lat_pulldown: "Lat pulldown", seated_row: "Seated row",
-  assisted_pullup: "Assisted pull-up", shoulder_press_machine: "Shoulder press machine", squat_rack: "Squat rack",
+  assisted_pullup: "Assisted pull-up", shoulder_press_machine: "Shoulder press machine", incline_press_machine: "Incline chest press machine", lateral_raise_machine: "Lateral raise machine", bicep_curl_machine: "Biceps curl machine", tricep_machine: "Triceps extension/dip machine", squat_rack: "Squat rack",
   bench: "Flat bench", adjustable_bench: "Adjustable bench", kettlebells: "Kettlebells", bands: "Resistance bands",
   treadmill: "Treadmill", stairmaster: "Stairmaster", bike: "Exercise bike", rower: "Rowing machine",
   pullup_bar: "Pull-up bar", bodyweight: "Bodyweight",
 };
 export const ALL_EQUIPMENT = Object.keys(EQUIPMENT_LABEL) as Equipment[];
-export const MACHINE_EQUIP: Equipment[] = ["chest_press", "pec_deck", "leg_press", "hack_squat", "leg_extension", "leg_curl", "lat_pulldown", "seated_row", "assisted_pullup", "shoulder_press_machine", "cable", "smith", "treadmill", "stairmaster", "bike", "rower"];
+export const MACHINE_EQUIP: Equipment[] = ["chest_press", "pec_deck", "leg_press", "hack_squat", "leg_extension", "leg_curl", "lat_pulldown", "seated_row", "assisted_pullup", "shoulder_press_machine", "incline_press_machine", "lateral_raise_machine", "bicep_curl_machine", "tricep_machine", "cable", "smith", "treadmill", "stairmaster", "bike", "rower"];
+export const PURE_MACHINE_EQUIP: Equipment[] = MACHINE_EQUIP.filter((e) => e !== "cable" && e !== "smith");
 export const FREE_EQUIP: Equipment[] = ["dumbbells", "barbell", "squat_rack", "bench", "adjustable_bench", "kettlebells", "bands", "pullup_bar"];

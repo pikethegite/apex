@@ -1,4 +1,4 @@
-import { EXERCISES, EX_BY_ID, MACHINE_EQUIP, FREE_EQUIP, MUSCLE_LABEL } from "./exercises";
+import { EXERCISES, EX_BY_ID, MACHINE_EQUIP, PURE_MACHINE_EQUIP, FREE_EQUIP, MUSCLE_LABEL } from "./exercises";
 import type { Equipment, Exercise, Goal, Level, Muscle, PlannedExercise, Profile, Program, Session, Split, Targets, Workout, InjuryFlag } from "./types";
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
@@ -139,6 +139,7 @@ export function recommendSplit(p: Profile): { split: Exclude<Split, "auto">; why
 export function availableEquip(p: Pick<Profile, "equipment" | "equipPref">): Set<Equipment> {
   let s = new Set<Equipment>([...p.equipment, "bodyweight"]);
   if (p.equipPref === "machines") s = new Set([...s].filter((e) => MACHINE_EQUIP.includes(e) || e === "bench" || e === "adjustable_bench" || e === "bodyweight"));
+  if (p.equipPref === "pure_machines") s = new Set([...s].filter((e) => PURE_MACHINE_EQUIP.includes(e) || e === "bodyweight"));
   if (p.equipPref === "free_weights") s = new Set([...s].filter((e) => FREE_EQUIP.includes(e) || e === "bodyweight" || ["treadmill", "bike", "rower", "stairmaster"].includes(e)));
   if (p.equipPref === "bodyweight") s = new Set(["bodyweight", ...([...s].filter((e) => e === "bands" || e === "pullup_bar" || e === "bench"))] as Equipment[]);
   return s;
@@ -199,14 +200,15 @@ export const FOCI: Record<string, { label: string; slots: Slot[] }> = {
 };
 export const FOCUS_KEYS = Object.keys(FOCI);
 
-export interface GenOpts { focus: string; minutes: number; profile: Profile; machinesOnly?: boolean; exclude?: string[]; heavy?: boolean }
+export interface GenOpts { focus: string; minutes: number; profile: Profile; machinesOnly?: boolean; pureMachines?: boolean; exclude?: string[]; heavy?: boolean }
 export function generateWorkout(o: GenOpts): Workout {
   const p = o.profile;
   const level = classifyLevel(p);
   let eq = availableEquip(p);
   if (o.machinesOnly) eq = new Set([...eq].filter((e) => MACHINE_EQUIP.includes(e) || e === "bench" || e === "adjustable_bench"));
+  if (o.pureMachines) eq = new Set([...eq].filter((e) => PURE_MACHINE_EQUIP.includes(e) || e === "bodyweight"));
   (o.exclude ?? []).forEach((x) => eq.delete(x as Equipment));
-  const ctx: PickCtx = { eq, level, injuries: p.injuryFlags, disliked: p.dislikedExercises, enjoyed: p.enjoyedExercises, exclude: new Set(), prefMachines: o.machinesOnly || p.equipPref === "machines" };
+  const ctx: PickCtx = { eq, level, injuries: p.injuryFlags, disliked: p.dislikedExercises, enjoyed: p.enjoyedExercises, exclude: new Set(), prefMachines: o.machinesOnly || o.pureMachines || p.equipPref === "machines" || p.equipPref === "pure_machines" };
   const f = FOCI[o.focus] ?? FOCI.full;
   const reasoning: string[] = [];
   const strengthBias = o.heavy ?? (p.primaryGoal === "strength" || p.split === "strength");
